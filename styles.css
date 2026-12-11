@@ -883,3 +883,18 @@ section.tight { padding: 40px 0; }
 /* Tighter primary nav so the extra "Countries" item fits on one line */
 .main-nav ul { gap: 2px; }
 .main-nav a, .main-nav .nav-dropdown summary { padding: 10px 8px; }
+.facts-table th[scope="row"] { width: 28%; text-align: left; background: var(--bg-alt); color: var(--ink); font-family: inherit; }
+.routes-table th[scope="row"] { text-align: left; white-space: nowrap; }
+.routes-table td { vertical-align: top; font-size: 0.94rem; }
+.routes-table th[scope="row"] { background: var(--bg-alt); color: var(--navy-900); }
+@media (max-width: 640px) {
+  .routes-table, .routes-table tbody, .routes-table tr, .routes-table th, .routes-table td,
+  .facts-table, .facts-table tbody, .facts-table tr, .facts-table th, .facts-table td { display: block; width: 100%; }
+  .routes-table thead { display: none; }
+  .routes-table tr { border-bottom: 2px solid var(--border); }
+  .routes-table th[scope="row"] { white-space: normal; }
+  .routes-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); margin-bottom: 2px; }
+  .facts-table th[scope="row"] { width: 100%; }
+  .routes-table, .facts-table { min-width: 0; }
+  .routes-table caption { display: block; width: 100%; padding: 10px 14px !important; }
+}
