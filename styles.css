@@ -871,3 +871,15 @@ section.tight { padding: 40px 0; }
   .cb-dialog { max-width: none; border-radius: 0; padding: 28px 20px 32px; min-height: 100%; }
 }
 .cb-optional { font-weight: 400; color: var(--ink-soft); }
+
+/* -------------------- All Countries section -------------------- */
+.country-grid { gap: 14px; }
+.country-grid .card { padding: 16px 18px; }
+.country-grid .card h3 { margin: 0; font-size: 1rem; }
+.route-soon { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; margin-top: auto; }
+@media (max-width: 640px) {
+  .grid-4.country-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Tighter primary nav so the extra "Countries" item fits on one line */
+.main-nav ul { gap: 2px; }
+.main-nav a, .main-nav .nav-dropdown summary { padding: 10px 8px; }
