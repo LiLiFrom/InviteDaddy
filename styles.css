@@ -898,3 +898,18 @@ section.tight { padding: 40px 0; }
   .routes-table, .facts-table { min-width: 0; }
   .routes-table caption { display: block; width: 100%; padding: 10px 14px !important; }
 }
+
+/* -------------------- Country flags and photos -------------------- */
+.flag { display: inline-block; vertical-align: middle; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); object-fit: cover; }
+.country-title { display: flex; align-items: center; gap: 14px; }
+.country-title .flag { width: 44px; height: 33px; flex: none; }
+.country-grid .flag { width: 28px; height: 21px; margin-right: 10px; }
+.country-grid h3 a { display: flex; align-items: center; }
+.country-hero { margin: 8px 0 26px; }
+.country-hero img { display: block; width: 100%; height: auto; max-height: 420px; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius-lg); }
+.country-hero figcaption { font-size: 0.75rem; color: var(--ink-soft); margin-top: 6px; text-align: right; }
+.country-hero figcaption a { color: inherit; }
+@media (max-width: 640px) {
+  .country-title { align-items: flex-start; gap: 10px; }
+  .country-title .flag { width: 34px; height: 26px; margin-top: 8px; }
+}
