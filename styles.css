@@ -949,3 +949,9 @@ section.tight { padding: 40px 0; }
   .samples-table th[scope="row"] { width: 100%; }
   .prep-callout { padding: 24px 20px; }
 }
+.sample-figure { margin: 0 0 12px; max-width: 340px; }
+.sample-figure > a { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); background: #fff; }
+.sample-figure > a:hover { box-shadow: var(--shadow-md); }
+.sample-figure img { display: block; width: 100%; height: auto; }
+.sample-figure figcaption { font-size: 0.88rem; margin-top: 8px; color: var(--ink); }
+.sample-links .sample-more { list-style: none; margin-left: -1.1em; font-weight: 600; color: var(--ink-soft); font-size: 0.85rem; }
