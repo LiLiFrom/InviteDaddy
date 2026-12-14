@@ -13,7 +13,7 @@
 
   // GA4 measurement ID (Admin -> Data streams -> Web). While it is the
   // placeholder, the script does nothing at all.
-  var GA_ID = 'G-XXXXXXXXXX';
+  var GA_ID = 'G-7QZ1NSE9EP';
 
   var STORAGE_KEY = 'id_cookie_consent';
   var MAX_AGE_MS = 182 * 24 * 60 * 60 * 1000; // about 6 months
