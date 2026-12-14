@@ -913,3 +913,45 @@ section.tight { padding: 40px 0; }
   .country-title { align-items: flex-start; gap: 10px; }
   .country-title .flag { width: 34px; height: 26px; margin-top: 8px; }
 }
+
+/* -------------------- Invitation samples (country pages) -------------------- */
+.invitation-samples { margin: 40px 0 10px; }
+.invitation-samples .sample-intro { color: var(--ink-soft); }
+.samples-table th[scope="row"] { text-align: left; vertical-align: top; width: 28%; background: var(--bg-alt); color: var(--navy-900); }
+.samples-table td { vertical-align: top; font-size: 0.94rem; }
+.sample-links { margin: 0; padding-left: 1.1em; }
+.sample-links li { margin-bottom: 6px; }
+.sample-links li:last-child { margin-bottom: 0; }
+.sample-src { color: var(--ink-soft); font-size: 0.85rem; }
+.sample-none { color: var(--ink-soft); font-style: italic; }
+.prep-callout {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #fff;
+  border-radius: var(--radius-lg);
+  border-left: 6px solid var(--gold);
+  padding: 30px 32px;
+  margin: 26px 0 0;
+}
+.prep-callout-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  color: #e9c876;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+.prep-callout p { color: #d6dfef; }
+.prep-callout-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+@media (max-width: 640px) {
+  .samples-table { min-width: 0; }
+  .samples-table, .samples-table tbody, .samples-table tr, .samples-table th, .samples-table td { display: block; width: 100%; }
+  .samples-table tr { border-bottom: 2px solid var(--border); }
+  .samples-table th[scope="row"] { width: 100%; }
+  .prep-callout { padding: 24px 20px; }
+}
+.sample-figure { margin: 0 0 12px; max-width: 340px; }
+.sample-figure > a { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); background: #fff; }
+.sample-figure > a:hover { box-shadow: var(--shadow-md); }
+.sample-figure img { display: block; width: 100%; height: auto; }
+.sample-figure figcaption { font-size: 0.88rem; margin-top: 8px; color: var(--ink); }
+.sample-links .sample-more { list-style: none; margin-left: -1.1em; font-weight: 600; color: var(--ink-soft); font-size: 0.85rem; }
