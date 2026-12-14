@@ -906,7 +906,7 @@ section.tight { padding: 40px 0; }
 .country-grid .flag { width: 28px; height: 21px; margin-right: 10px; }
 .country-grid h3 a { display: flex; align-items: center; }
 .country-hero { margin: 8px 0 26px; }
-.country-hero img { display: block; width: 100%; height: auto; max-height: 420px; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius-lg); }
+.country-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius-lg); }
 .country-hero figcaption { font-size: 0.75rem; color: var(--ink-soft); margin-top: 6px; text-align: right; }
 .country-hero figcaption a { color: inherit; }
 @media (max-width: 640px) {
