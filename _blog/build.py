@@ -27,15 +27,24 @@ LANGS = {
     'en': dict(name='English', hreflang='en', html='en', home='Home', blog='Blog', by='By', published='Published',
                updated='Updated', minread='min read', readin='Also available in', related='Related pages',
                note='<strong>Please note:</strong> visa and work-permit rules, fees and processing times are set by each country\'s authorities and change often. Figures here were checked on the date shown above; always confirm them with the official source before you apply. InviteDaddy is an independent private company, not affiliated with any embassy, consulate or government body, and does not guarantee visa approval.',
-               about='About the author', cta_btn='Request a Callback'),
+               about='About the author', cta_btn='Request a Callback',
+               checked='Fact-checked against official government sources on', nsrc='official sources cited',
+               company='Invite Daddy Limited, registered in Ireland (CRO 759077). Not affiliated with any embassy or government.',
+               editorial='How we research and check our articles', sources='Sources'),
     'hi': dict(name='हिन्दी', hreflang='hi-IN', html='hi', home='Home', blog='Blog', by='लेखक:', published='प्रकाशित',
                updated='अपडेट', minread='मिनट पढ़ने का समय', readin='यह लेख इन भाषाओं में भी है:', related='संबंधित पेज',
                note='<strong>ध्यान दें:</strong> वीज़ा और वर्क परमिट के नियम, फीस और प्रोसेसिंग टाइम हर देश की सरकार तय करती है और ये अक्सर बदलते हैं। इस लेख के आंकड़े ऊपर दी गई तारीख पर जांचे गए थे; आवेदन से पहले आधिकारिक स्रोत पर ज़रूर पुष्टि करें। InviteDaddy एक स्वतंत्र प्राइवेट कंपनी है, किसी दूतावास या सरकार से जुड़ी नहीं है, और वीज़ा मंज़ूरी की गारंटी नहीं देती।',
-               about='लेखक के बारे में', cta_btn='Request a Callback'),
+               about='लेखक के बारे में', cta_btn='Request a Callback',
+               checked='आधिकारिक सरकारी स्रोतों से जांचा गया:', nsrc='आधिकारिक स्रोतों का हवाला',
+               company='Invite Daddy Limited, आयरलैंड में रजिस्टर्ड (CRO 759077)। किसी दूतावास या सरकार से संबद्ध नहीं।',
+               editorial='हम लेख कैसे लिखते और जांचते हैं', sources='स्रोत'),
     'te': dict(name='తెలుగు', hreflang='te-IN', html='te', home='Home', blog='Blog', by='రచయిత:', published='ప్రచురణ',
                updated='అప్‌డేట్', minread='నిమిషాల చదువు', readin='ఈ వ్యాసం ఈ భాషల్లో కూడా ఉంది:', related='సంబంధిత పేజీలు',
                note='<strong>గమనిక:</strong> వీసా, వర్క్ పర్మిట్ నియమాలు, ఫీజులు, ప్రాసెసింగ్ సమయం ఆయా దేశాల ప్రభుత్వాలు నిర్ణయిస్తాయి, ఇవి తరచూ మారుతుంటాయి. ఈ వ్యాసంలోని వివరాలు పైన చూపిన తేదీ నాటికి తనిఖీ చేసినవి; దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్‌లో తప్పకుండా నిర్ధారించుకోండి. InviteDaddy ఒక స్వతంత్ర ప్రైవేట్ కంపెనీ, ఏ ఎంబసీ లేదా ప్రభుత్వంతోనూ సంబంధం లేదు, వీసా ఆమోదానికి హామీ ఇవ్వదు.',
-               about='రచయిత గురించి', cta_btn='Request a Callback'),
+               about='రచయిత గురించి', cta_btn='Request a Callback',
+               checked='అధికారిక ప్రభుత్వ వనరులతో సరిచూసిన తేదీ:', nsrc='అధికారిక వనరుల ఆధారం',
+               company='Invite Daddy Limited, ఐర్లాండ్‌లో నమోదైన కంపెనీ (CRO 759077). ఏ ఎంబసీ లేదా ప్రభుత్వంతోనూ సంబంధం లేదు.',
+               editorial='మేము వ్యాసాలు ఎలా రాసి, తనిఖీ చేస్తాం', sources='వనరులు'),
 }
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -119,6 +128,8 @@ def person_ld(aid, full=False):
     a = AUTHORS[aid]
     p = {'@type': 'Person', 'name': a['name'], 'url': author_url(aid), 'jobTitle': a['jobTitle'],
          'worksFor': {'@type': 'Organization', 'name': 'InviteDaddy', 'url': SITE + '/'}}
+    if a.get('photo'):
+        p['image'] = f"{SITE}/{a['photo']}"
     if a.get('id'):
         p['@id'] = a['id']
     if a.get('alternateName'):
@@ -212,14 +223,31 @@ def render_post(p, versions):
     if p['updated'] != p['date']:
         upd = f' &middot; {L["updated"]} <time datetime="{p["updated"]}">{human_date(p["updated"])}</time>'
     related = ''.join(f'          <li><a href="{h.replace("{root}", root).replace("{blog}", blog)}">&rarr; {t}</a></li>\n' for h, t in p.get('related', []))
-    author_box = f'''      <aside class="author-box" aria-label="{L['about']}">
-        <div class="author-avatar" aria-hidden="true">{a['initials']}</div>
+    cites = p.get('citations') or next((v.get('citations', []) for v in versions if v['lang'] == 'en'), [])
+    avatar = (f'<img class="author-avatar" src="{root}{a["photo"]}" alt="{a["name"]}" width="64" height="64">'
+              if a.get('photo') else f'<div class="author-avatar" aria-hidden="true">{a["initials"]}</div>')
+    author_box = f'''      <aside class="author-box author-box-top" aria-label="{L['about']}">
+        {avatar}
         <div>
-          <p class="author-box-label">{L['about']}</p>
-          <p class="author-box-name"><a href="{root}authors/{p['author']}.html" rel="author">{a['name']}</a> &middot; {a['jobTitle']}</p>
-          <p>{a['short_bio'].get(p['lang'], a['short_bio']['en'])}</p>
+          <p class="author-box-name">{L['by']} <a href="{root}authors/{p['author']}.html" rel="author">{a['name']}</a> &middot; {a['jobTitle']}</p>
+          <p class="author-box-meta">{L['published']} <time datetime="{p['date']}">{human_date(p['date'])}</time>{upd} &middot; {p['read']} {L['minread']}</p>
+          <p class="author-box-bio">{a['short_bio'].get(p['lang'], a['short_bio']['en'])}</p>
+          <ul class="eeat-facts">
+            <li>{L['checked']} <time datetime="{p['updated']}">{human_date(p['updated'])}</time>{f" &middot; {len(cites)} {L['nsrc']}" if cites else ""}</li>
+            <li>{L['company']}</li>
+          </ul>
+          <p class="author-box-link"><a href="{root}authors/{p['author']}.html#editorial">{L['editorial']} &rarr;</a></p>
         </div>
       </aside>
+'''
+    sources = ''
+    if cites:
+        items = ''.join(f'          <li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(re.sub(r"^www[.]", "", u.split("/")[2]))}</a> <span class="src-path">{esc("/" + "/".join(u.split("/")[3:])[:70])}</span></li>\n' for u in cites)
+        sources = f'''      <section class="post-sources">
+        <h2>{L['sources']}</h2>
+        <ol>
+{items}        </ol>
+      </section>
 '''
     main = f'''<main id="main">
   <nav class="breadcrumbs wrap" aria-label="Breadcrumb">
@@ -234,15 +262,14 @@ def render_post(p, versions):
     <div class="wrap">
       <p class="eyebrow-label">{L['blog']} &middot; {p['category']}</p>
       <h1>{p['h1']}</h1>
-      <p class="post-byline">{L['by']} <a href="{root}authors/{p['author']}.html" rel="author">{a['name']}</a>, {a['jobTitle']} &middot; {L['published']} <time datetime="{p['date']}">{human_date(p['date'])}</time>{upd} &middot; {p['read']} {L['minread']}</p>
-{switch}
+{author_box}{switch}
 {body.strip()}
 
+{sources}
       <div class="disclaimer" style="margin-top:36px;">
         <p>{L['note']}</p>
       </div>
 
-{author_box}
       <section style="margin-top:40px;">
         <h2>{L['related']}</h2>
         <ul class="related-links grid grid-3">
@@ -345,7 +372,7 @@ def render_author(aid, posts):
   <article>
     <div class="wrap">
       <div class="author-hero">
-        <div class="author-avatar author-avatar-lg" aria-hidden="true">{a['initials']}</div>
+        {f'<img class="author-avatar author-avatar-lg" src="../{a["photo"]}" alt="{a["name"]}" width="96" height="96">' if a.get('photo') else f'<div class="author-avatar author-avatar-lg" aria-hidden="true">{a["initials"]}</div>'}
         <div>
           <p class="eyebrow-label">Author</p>
           <h1>{a['name']}</h1>
@@ -356,6 +383,15 @@ def render_author(aid, posts):
       <h2>Areas of expertise</h2>
       <ul>
 {topics}      </ul>
+
+      <h2 id="editorial">How we research and check our articles</h2>
+      <ul>
+        <li><strong>Official sources first.</strong> Every rule, fee, salary threshold and date comes from a government source: embassies and consulates, immigration authorities, ministries and official gazettes. Each article links to them in its "Sources" list.</li>
+        <li><strong>Dated facts.</strong> Each article shows the date its figures were checked. Salary thresholds, fees and minimum wages change every January; we update the articles and the "updated" date when they do.</li>
+        <li><strong>No guarantees, no paid placements.</strong> We never promise a visa outcome, and no employer, agency or embassy pays to be mentioned.</li>
+        <li><strong>Translations.</strong> Hindi and Telugu versions follow the English original, which is the reference text.</li>
+        <li><strong>Corrections.</strong> If you find an error, write to <a href="mailto:info@invitedaddy.ie">info@invitedaddy.ie</a> and we will check and correct it.</li>
+      </ul>
 
       <h2>Articles by {a['name']}</h2>
       <ul class="related-links">

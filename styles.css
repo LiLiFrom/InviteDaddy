@@ -976,3 +976,20 @@ section.tight { padding: 40px 0; }
   .author-box { flex-direction: column; }
   .author-hero { flex-direction: column; align-items: flex-start; }
 }
+.author-box-top { margin: 4px 0 22px; background: var(--bg-alt); border-color: var(--border-soft); }
+.author-box-top .author-box-name { font-size: 1rem; }
+.author-box-meta { font-size: 0.88rem; color: var(--ink-soft); }
+.author-box-bio { font-size: 0.94rem; }
+.eeat-facts { list-style: none; padding: 0; margin: 8px 0 6px; font-size: 0.88rem; color: var(--ink-soft); }
+.eeat-facts li { position: relative; padding-left: 22px; margin-bottom: 4px; }
+.eeat-facts li::before { content: "\2713"; position: absolute; left: 0; color: var(--gold-dark); font-weight: 700; }
+.author-box-link { font-size: 0.9rem; font-weight: 600; }
+img.author-avatar { object-fit: cover; }
+.post-sources ol { font-size: 0.9rem; padding-left: 20px; }
+.post-sources li { margin-bottom: 4px; word-break: break-word; }
+.post-sources .src-path { color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .author-box-top { flex-direction: row; gap: 12px; padding: 16px; }
+  .author-box-top .author-avatar { width: 44px; height: 44px; font-size: 0.85rem; }
+  .author-box-top .author-box-bio { display: none; }
+}
