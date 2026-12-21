@@ -126,7 +126,7 @@ section.tight { padding: 40px 0; }
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   padding: 14px 24px;
   max-width: var(--container);
   margin: 0 auto;
@@ -880,9 +880,9 @@ section.tight { padding: 40px 0; }
 @media (max-width: 640px) {
   .grid-4.country-grid { grid-template-columns: repeat(2, 1fr); }
 }
-/* Tighter primary nav so the extra "Countries" item fits on one line */
+/* Tighter primary nav so the extra "Countries" and "Blog" items fit on one line */
 .main-nav ul { gap: 2px; }
-.main-nav a, .main-nav .nav-dropdown summary { padding: 10px 8px; }
+.main-nav a, .main-nav .nav-dropdown summary { padding: 10px 6px; }
 .facts-table th[scope="row"] { width: 28%; text-align: left; background: var(--bg-alt); color: var(--ink); font-family: inherit; }
 .routes-table th[scope="row"] { text-align: left; white-space: nowrap; }
 .routes-table td { vertical-align: top; font-size: 0.94rem; }
