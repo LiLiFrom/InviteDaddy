@@ -51,10 +51,14 @@
     X-Robots-Tag = "noindex, nofollow"
 
 # ---------------------------------------------------------------------------
-# Internal docs (how to add blog posts etc.) — deployed, but never indexed
+# Internal docs and blog sources — deployed, but never indexed
 # ---------------------------------------------------------------------------
 [[headers]]
   for = "/docs/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/_blog/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
