@@ -51,6 +51,18 @@
     X-Robots-Tag = "noindex, nofollow"
 
 # ---------------------------------------------------------------------------
+# Internal docs and blog sources — deployed, but never indexed
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/docs/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/_blog/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# ---------------------------------------------------------------------------
 # Static asset caching
 # ---------------------------------------------------------------------------
 [[headers]]
